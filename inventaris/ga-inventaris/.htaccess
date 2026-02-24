@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Redirect to login if accessing root
+RewriteRule ^$ admin/login/ [L,R=302]
+
+# Protect sensitive directories
+RewriteRule ^config/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+# Allow uploads
+RewriteRule ^uploads/ - [L]
